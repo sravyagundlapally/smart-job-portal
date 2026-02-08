@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row align-items-center mt-5">
+  <div class="col-md-6">
+    <h1 class="display-5 fw-bold">
+      Smart Job Portal
+    </h1>
+
+    <p class="lead mt-3">
+      A modern platform to connect job seekers with recruiters.
+      Find the right job or hire the right talent effortlessly.
+    </p>
+
+    {% if not user.is_authenticated %}
+      <a href="/accounts/register/" class="btn btn-success btn-lg me-2">
+        Get Started
+      </a>
+      <a href="/accounts/login/" class="btn btn-outline-primary btn-lg">
+        Login
+      </a>
+    {% else %}
+      <a href="/accounts/dashboard/" class="btn btn-primary btn-lg">
+        Go to Dashboard
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="col-md-6 text-center">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+      alt="Job Portal"
+      class="img-fluid"
+      style="max-height: 300px;"
+    >
+  </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center">
+  <div class="col-md-4">
+    <h4>For Job Seekers</h4>
+    <p>Browse jobs, apply online, and track application status.</p>
+  </div>
+  <div class="col-md-4">
+    <h4>For Recruiters</h4>
+    <p>Post jobs, manage applicants, and download resumes.</p>
+  </div>
+  <div class="col-md-4">
+    <h4>Secure & Reliable</h4>
+    <p>Role-based access with secure authentication.</p>
+  </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="alert alert-warning">
+  <h4>You already applied for {{ job.title }}</h4>
+  <p>You cannot apply for the same job again.</p>
+</div>
+
+<a href="/jobs/" class="btn btn-primary">Back to Jobs</a>
+
+{% endblock %}

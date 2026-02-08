@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Available Jobs</h2>
+
+<form method="GET" class="mb-4">
+  <div class="input-group">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      class="form-control"
+      placeholder="Search by title, skills, location"
+    >
+    <button class="btn btn-outline-primary">Search</button>
+  </div>
+</form>
+
+<div class="row">
+{% for job in jobs %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <h5>{{ job.title }}</h5>
+        <p>{{ job.skills }}</p>
+
+        {% if request.user.profile.role == 'jobseeker' %}
+          {% if job.id in applied_jobs %}
+            <button class="btn btn-secondary w-100" disabled>
+              Already Applied
+            </button>
+          {% else %}
+            <a href="/applications/apply/{{ job.id }}/"
+               class="btn btn-primary w-100">
+              Apply
+            </a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}
+
+

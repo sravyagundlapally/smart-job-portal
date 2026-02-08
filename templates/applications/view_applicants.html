@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Applicants for {{ job.title }}</h3>
+
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Resume</th>
+  </tr>
+
+  {% for app in application %}
+  <tr>
+    <td>{{ app.applicant.username }}</td>
+    <td>
+      <a href="{{ app.resume.url }}" target="_blank">View Resume</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="2">No applicants yet</td></tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Job</h2>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <input class="form-control mb-2" name="title" value="{{ job.title }}" required>
+  <textarea class="form-control mb-2" name="description" required>{{ job.description }}</textarea>
+  <input class="form-control mb-2" name="skills" value="{{ job.skills }}" required>
+  <input class="form-control mb-3" name="location" value="{{ job.location }}" required>
+
+  <button class="btn btn-success">Update Job</button>
+</form>
+
+{% endblock %}

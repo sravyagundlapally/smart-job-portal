@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Recruiter Dashboard</h2>
+
+<div class="alert alert-info dashboard-count">
+  Total Jobs Posted: {{ total_jobs }}
+</div>
+
+{% for item in job_data %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5>{{ item.job.title }}</h5>
+      <p>Location: {{ item.job.location }}</p>
+      <span class="badge bg-success">
+        Applicants: {{ item.count }}
+      </span>
+      <a href="/applications/applicants/{{ item.job.id }}/"
+             class="btn btn-outline-primary btn-sm">
+             View Applicants
+      </a>
+      <a href="/jobs/edit/{{ item.job.id }}/"
+         class="btn btn-warning btn-sm me-1">
+           Edit
+      </a>
+
+      <a href="/jobs/delete/{{ item.job.id }}/"
+         class="btn btn-danger btn-sm"
+         onclick="return confirm('Are you sure you want to delete this job?');">
+       Delete
+      </a>
+
+
+    </div>
+  </div>
+{% empty %}
+  <p>No jobs posted yet.</p>
+{% endfor %}
+
+<a href="/jobs/post/" class="btn btn-primary mt-3">Post New Job</a>
+
+{% endblock %}
+
+
